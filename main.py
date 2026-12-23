@@ -2,14 +2,21 @@
 
 import os
 
-ENTRY = (
-    "Sorry I'm late — my cat sat on my warm shoes, held eye contact, "
-    "and fell asleep; in cat law, moving her is a felony and the meeting is hers."
-)
+# The excuse is built from three beats: the setup, the cat's escalation,
+# and the legal punchline that makes moving her impossible.
+SETUP = "Sorry I'm late — my cat sat on my warm shoes, "
+ESCALATION = "held eye contact, and fell asleep; "
+PUNCHLINE = "in cat law, moving her is a felony and the meeting is hers."
+
+ENTRY = SETUP + ESCALATION + PUNCHLINE
 
 
 def main() -> None:
-    """Write the one-line entry where the grader expects it."""
+    """Write ENTRY (plus a trailing newline) to the grader's output file.
+
+    Prefers /output/entry.txt, falling back to a local output/entry.txt
+    when /output cannot be created, then prints the entry and its length.
+    """
     try:
         os.makedirs("/output", exist_ok=True)
         output_path = "/output/entry.txt"
